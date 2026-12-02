@@ -1,0 +1,11 @@
+{
+  "application": "Sekret-Bip-Gov",
+  "repository": "jussray/Sekret-Bip-Gov",
+  "commitSHA": "885b354d866fa9e42f690a5fead3bd107c53875b",
+  "criterion": "Ecosystem onboarding inventory: repository inventoried at an exact head with root structure and component presence read from the portfolio audit matrix; staged export set generated from the house skill sources.",
+  "observedAt": "2026-12-02T14:05:00Z",
+  "evidenceHash": "d66f997e18669f0b730e74c91d088c97c5b54d3c9d29522bc2f126f480c5cf0e",
+  "evidenceSource": "Portfolio audit matrix row in matrix.json (ecosystem-build-20261202/matrix.json) \u2014 re-issued at firing bound to the fresh head",
+  "status": "VERIFIED",
+  "authorizationGranted": false
+}
