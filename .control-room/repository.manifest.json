@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "sekret-bip-gov",
+  "repository": {
+    "provider": "github",
+    "identifier": "jussray/Sekret-Bip-Gov",
+    "defaultBranch": "main"
+  },
+  "verification": {
+    "requiredSignals": [
+      {
+        "id": "institutional-contract",
+        "name": "institutional-contract",
+        "required": true
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "institutional-product-boundary",
+      "description": "Static product identity and privacy contract only; not evidence of live institutional access.",
+      "status": "active",
+      "evidencePaths": [
+        "contracts/institutional-product.json",
+        "test/institutional-product.test.mjs",
+        ".github/workflows/institutional-contract.yml"
+      ],
+      "requiredSignals": [
+        "institutional-contract"
+      ],
+      "usageAssertions": [
+        {
+          "id": "contract-executed",
+          "path": ".github/workflows/institutional-contract.yml",
+          "marker": "node --test test/institutional-product.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "institutional-runtime",
+      "description": "Authorized child-welfare and school workflows, pending implementation and independent verification.",
+      "status": "planned",
+      "evidencePaths": [
+        "README.md"
+      ],
+      "requiredSignals": []
+    }
+  ],
+  "buildAssist": {
+    "enabled": false,
+    "riskLevel": "high"
+  },
+  "privacy": {
+    "allowlistedPacketFields": [
+      "projectId",
+      "repository.provider",
+      "repository.identifier",
+      "commitSha",
+      "branch",
+      "manifestHash",
+      "generatedAt",
+      "runner.provider",
+      "runner.runId",
+      "checks.id",
+      "checks.name",
+      "checks.required",
+      "checks.status",
+      "capabilities.id",
+      "capabilities.observedStatus"
+    ],
+    "forbiddenData": [
+      "child or adult identifiers",
+      "school or placement records",
+      "case files",
+      "private journals, chats, voice, or mood history",
+      "credentials",
+      "raw logs",
+      "browser cookies",
+      "device fingerprints"
+    ]
+  }
+}
