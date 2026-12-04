@@ -1,0 +1,39 @@
+{
+  "schema": "bip-institutional-product/v1",
+  "product": "Sekret-Bip-Gov",
+  "family": "child-welfare-and-education",
+  "audiences": [
+    "cys",
+    "foster-care",
+    "schools"
+  ],
+  "sharedBackend": "jussray/Sekret-Bip",
+  "childExperience": "jussray/Bip-Jr",
+  "institutionalRuntime": "unverified",
+  "activationAllowed": false,
+  "authorityGranted": false,
+  "permissions": {
+    "default": "deny",
+    "verifiedInstitutionRequired": true,
+    "verifiedAdultRequired": true,
+    "scopedGrantRequired": true,
+    "expiresRequired": true,
+    "revocationRequired": true,
+    "schoolBridgeAccess": false,
+    "privateChildContentAccess": false
+  },
+  "evidence": {
+    "browserCookie": false,
+    "deviceFingerprint": false,
+    "personalData": false
+  },
+  "canon": {
+    "repository": "jussray/Sekret-Bip",
+    "characterRegistry": "sekret-bip-character-canon/registry.json",
+    "worldBible": "sekret-bip-world-bible.md",
+    "canvaCharacterDesign": "DAHTsB_iTGk",
+    "canvaVisualConstitution": "DAHRfRz1uFQ",
+    "figmaFile": "ETppMmGn15qigJnHPHghTs",
+    "figmaNode": "57:2"
+  }
+}

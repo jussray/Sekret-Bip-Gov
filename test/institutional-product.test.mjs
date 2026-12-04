@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const raw=readFileSync(new URL('../contracts/institutional-product.json',import.meta.url));
+const p=JSON.parse(raw);
+const m=JSON.parse(readFileSync(new URL('../.control-room/repository.manifest.json',import.meta.url)));
+test('institutional scope and source authority stay distinct',()=>{assert.equal(p.family,'child-welfare-and-education');assert.deepEqual(p.audiences,['cys','foster-care','schools']);assert.equal(p.sharedBackend,'jussray/Sekret-Bip');assert.equal(p.childExperience,'jussray/Bip-Jr');assert.equal(m.repository.identifier,'jussray/Sekret-Bip-Gov');});
+test('no institutional runtime authorization or personal tracking',()=>{assert.equal(p.activationAllowed,false);assert.equal(p.authorityGranted,false);assert.equal(p.institutionalRuntime,'unverified');assert.deepEqual(p.permissions,{default:'deny',verifiedInstitutionRequired:true,verifiedAdultRequired:true,scopedGrantRequired:true,expiresRequired:true,revocationRequired:true,schoolBridgeAccess:false,privateChildContentAccess:false});assert.deepEqual(p.evidence,{browserCookie:false,deviceFingerprint:false,personalData:false});assert.equal(m.buildAssist.enabled,false);assert.equal(m.capabilities.find(x=>x.id==='institutional-runtime').status,'planned');});
+test('control-room evidence points to actual files and required check',()=>{for(const c of m.capabilities)for(const path of c.evidencePaths)assert.ok(existsSync(new URL('../'+path,import.meta.url)),path);assert.ok(m.verification.requiredSignals.some(s=>s.id==='institutional-contract'&&s.required));assert.ok(m.privacy.forbiddenData.includes('private journals, chats, voice, or mood history'));assert.match(createHash('sha256').update(raw).digest('hex'),/^[a-f0-9]{64}$/);});
+test('canon reference identities remain pinned, not generation authority',()=>{assert.equal(p.canon.repository,'jussray/Sekret-Bip');assert.equal(p.canon.canvaCharacterDesign,'DAHTsB_iTGk');assert.equal(p.canon.figmaFile,'ETppMmGn15qigJnHPHghTs');assert.equal(p.canon.figmaNode,'57:2');});
